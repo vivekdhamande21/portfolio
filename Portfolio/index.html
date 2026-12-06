@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Portfolio Website</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/423f0646b2.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div id="header">
+      <div class="container">
+        <nav>
+          <img src="images/Vivek logo.png" class="logo" />
+          <ul id="sidemenu">
+            <li><a href="#header">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#sk">Skills</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <i class="fas fa-times" onclick="closemenu()"></i>
+          </ul>
+          <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+        </nav>
+        <div class="header-text">
+          <p>SAP PP Consultant</p>
+          <h1>
+            Hi, I'm <span>Vivek</span> Dhamande <br />
+            From India
+          </h1>
+        </div>
+      </div>
+    </div>
+    <!-- -------------About--------------->
+    <div id="about">
+      <div class="container">
+        <div class="row">
+          <div class="about-col-1">
+            <img src="images/light.png" />
+          </div>
+          <div class="about-col-2">
+            <h1 class="sub-title">About me</h1>
+            <p>
+              <br />
+              I'm a B.Tech (CSE) graduate with hands-on experience in solar
+  manufacturing quality, now building my career in SAP Production
+  Planning (PP). Working on the shop floor as an IPQC and Quality
+  Engineer showed me how production planning, material flow and quality
+  control connect, and I want to bring that plant-floor understanding
+  into SAP.
+              <br /><br />
+              I'm learning SAP PP end to end, including master data, MRP, production
+  orders and capacity planning, and I'm keen to apply it on real
+  implementation and support projects. My programming and SQL background
+  helps me understand data flows and troubleshoot issues quickly.<br /><br />
+              I am excited to connect with professionals who share my enthusiasm
+              for technology and to explore opportunities where I can contribute
+              to impactful projects.
+            </p>
+            <div class="education">
+              <h3>Education</h3>
+              <ul>
+                <li><span>2024</span><br />B.Tech(CSE) from JIT Borawan</li>
+                  <li> <span>2026</span>  <br />SAP PP (Production Planning) Training</li>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- -------------Skills------------ -->
+    <div id="sk">
+      <div class="container">
+        <h1 class="sub-title">Skills</h1>
+        <div class="sk-list">
+          <div><i class="fa-solid fa-database"></i><h3>Master Data</h3></div>
+          <div><i class="fa-solid fa-chart-line"></i><h3>Demand Management & Planning</h3></div>
+          <div><i class="fa-solid fa-calendar-check"></i><h3>Material Requirements Planning (MRP)</h3></div>
+          <div><i class="fa-solid fa-list-check"></i><h3>Production Execution</h3></div>
+          <div><i class="fa-solid fa-gauge-high"></i><h3>Capacity Planning</h3></div>
+          <div><i class="fa-solid fa-industry"></i><h3>Manufacturing Processes</h3></div>
+          <div><i class="fa-solid fa-link"></i><h3>Integration Knowledge</h3></div>
+          <div><i class="fa-solid fa-sitemap"></i><h3>Organizational Structure</h3></div>
+          <div><i class="fa-solid fa-route"></i><h3>Planning & Execution Flow</h3></div>
+        </div>
+      </div>
+    </div>
+    <!-- -------------Projects---------------- -->
+    
+
+    <!-- ---------------Contact------------------ -->
+    <div id="contact">
+      <div class="container">
+        <div class="row">
+          <div class="contact-left">
+            <h1 class="sub-title">Get in touch</h1>
+            <p>
+              <i class="fa-solid fa-paper-plane"></i> vivekdhamande01@gmail.com
+            </p>
+            <p><i class="fa-solid fa-phone"></i> 9926491238</p>
+            <div class="social-icons">
+              <a href=""><li class="fab fa-linkedin"></li></a>
+              <a href=""><li class="fab fa-github"></li></a>
+              <a href=""><li class="fab fa-instagram"></li></a>
+              <a href=""><li class="fab fa-x"></li></a>
+             </div>
+            <a href="" class="btn btn2"
+              ></a
+            >
+          </div>
+          <div class="contact-right">
+            <form name="submit-to-google-sheet">
+              <input type="text" name="Name" placeholder="Your Name" required />
+              <input type="email" name="Email" placeholder="Your Email" />
+              <textarea
+                name="Message"
+                rows="6"
+                placeholder="Your Message"
+              ></textarea>
+              <button type="submit" class="btn btn2">Submit</button>
+            </form>
+            <span id="msg"></span>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>Copyright © 2024 Vivek Dhamande. All Rights Reserved.</p>
+      </div>
+    </div>
+
+    <script>
+      var sidemenu = document.getElementById("sidemenu");
+
+      function openmenu() {
+        sidemenu.style.right = "0";
+      }
+
+      function closemenu() {
+        sidemenu.style.right = "-200px";
+      }
+    </script>
+    <script>
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbwTaXzg_GEIyO0DHJ5lIJtspJ7oYyEO0Tt6m2ej669y1uqVyLHmbMe2XpRGR8dvlPc0/exec";
+      const form = document.forms["submit-to-google-sheet"];
+      const msg = document.getElementById("msg")
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        fetch(scriptURL, { method: "POST", body: new FormData(form) })
+          .then((response) => {
+            msg.innerHTML = "Message sent successfully"
+            setTimeout(function(){
+              msg.innnerHTML = ""
+            },5000)
+            form.reset()
+          })
+          .catch((error) => console.error("Error!", error.message));
+      });
+    </script>
+  </body>
+</html>
